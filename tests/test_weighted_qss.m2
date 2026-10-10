@@ -1,5 +1,5 @@
 -- Regression tests for the reusable routine, including composite orders.
-load(currentFileDirectory | "weighted_qss.m2");
+load(currentFileDirectory | "../lib/weighted_qss.m2");
 
 -- Noninjective sector block: the answer is Z/2, not a free Z/4-module.
 test4 = weightedQSS(4,matrix{{2,1}},{{0},{1}});
@@ -26,4 +26,9 @@ assert(testPermutation#"factors" == {{4},{4},{}});
 -- No surjectivity assumption: appending a zero target row changes nothing.
 testNonsurjective = weightedQSS(4,matrix{{2,1},{0,0}},{{0},{1}});
 assert(testNonsurjective#"factors" == {{2},{}});
+-- Augmentation must reject nontrivial translations instead of returning
+-- misleading coinvariants. This finite module has x of order three.
+Rtest = (ZZ/2)[u];
+nontrivialTranslations = coker matrix{{u^2+u+1}};
+assert((try qssAugmentationFactors(nontrivialTranslations,2) else null) === null);
 print "Reusable weighted-QSS regression tests passed.";

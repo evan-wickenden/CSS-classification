@@ -1,3 +1,5 @@
+needs(currentFileDirectory | "constraint_modules.m2");
+
 -- Reusable weighted quotient-superselection-sector computations.
 -- Load this file; it performs no example calculation on loading.
 --
@@ -39,29 +41,17 @@
 -- https://arxiv.org/html/2412.14320v2#S3
 
 weightedQSSModules = (omega, sectorInclusions) -> (
+    validatePlaneChargeMap(omega,sectorInclusions);
     qq := source omega;
     rr := ring qq;
     kk := #sectorInclusions;
-    if kk == 0 then error "Supply at least one plane-orientation sector.";
-    if not isWellDefined omega then error "Constraint map is not well defined.";
-    scan(sectorInclusions, jj -> (
-        if target jj =!= qq then error "Sector inclusion has the wrong target.";
-        if not isWellDefined jj then error "Sector inclusion is not well defined.";
-        ));
-    joinInclusions := aa -> (
-        jj := sectorInclusions#(first aa);
-        scan(drop(aa,1), a -> jj = jj | sectorInclusions#a);
-        jj
-        );
-    if not isIsomorphism(joinInclusions toList(0..kk-1)) then
-        error "Sector inclusions do not give a direct-sum decomposition of Q.";
     ss := kernel omega;
     low := image map(qq,rr^0,0);
     filtration := new MutableHashTable;
     quotients := new MutableHashTable;
     scan(1..kk, ww -> (
         scan(subsets(toList(0..kk-1),ww), aa -> (
-            jj := joinInclusions aa;
+            jj := joinSectorInclusions(sectorInclusions,aa);
             ka := kernel(omega * jj);
             low = low + image(jj * inducedMap(source jj,ka));
             ));
@@ -71,7 +61,10 @@ weightedQSSModules = (omega, sectorInclusions) -> (
     assert(low == ss);
     assert(quotients#kk == 0);
     new HashTable from {
-        "kernel" => ss,
+        "kernel" => ss, -- compatibility alias for fusionKernel
+        "fusionKernel" => ss,
+        "constraintModule" => target omega,
+        "planeChargeModule" => qq,
         "filtration" => apply(toList(1..kk), ww -> filtration#ww),
         "quotients" => apply(toList(1..kk), ww -> quotients#ww),
         "omega" => omega,
@@ -102,11 +95,7 @@ qssCyclicFactors = mm -> (
 weightedQSS = (nn, mat, sectorColumns) -> (
     if class nn =!= ZZ or nn < 2 then error "Fusion order must be an integer >= 2.";
     if ring mat =!= ZZ then error "Supply an integer matrix over ZZ.";
-    if #sectorColumns == 0 or any(sectorColumns, aa -> #aa == 0) then
-        error "Supply a nonempty list of nonempty column blocks.";
-    order := flatten sectorColumns;
-    if sort order != toList(0..numcols mat-1) then
-        error "Column blocks must partition 0,...,numcols(matrix)-1.";
+    order := constraintColumnOrder(mat,sectorColumns);
     sectors := apply(sectorColumns, aa -> coker(nn * id_(ZZ^(#aa))));
     qq := directSum sectors;
     cc := coker(nn * id_(ZZ^(numrows mat)));
@@ -128,6 +117,7 @@ weightedQSS = (nn, mat, sectorColumns) -> (
 -- module over ZZ or ZZ/n WHEN all variables act as 1. The checks prevent silently computing
 -- coinvariants of a module with nontrivial translation action.
 qssAugmentationFactors = (mm,nn) -> (
+    if class nn =!= ZZ or nn < 2 then error "Fusion order must be an integer >= 2.";
     rr := ring mm;
     scan(gens rr, tt -> if (tt-1)*id_mm != 0 then
         error "Translations are not trivial: augmentation would lose data.");
