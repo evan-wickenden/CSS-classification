@@ -11,12 +11,14 @@ constraintData = augmentationConstraintData(
 omega = constraintData#"omega";
 assert(isSurjective omega);
 
--- Rows give the charges in the x, y, z and diagonal plane quotients.
--- In the diagonal quotient x=y=z; all four rows agree at augmentation.
-planeParameters = {1_R,1_R,1_R,z};
+-- Charge maps from the revised Appendix B, in x, y, z, diagonal row order.
+-- Compared with the earlier normalization, the diagonal rows are multiplied
+-- by z^(-2) and z^(-3), respectively. These units augment to one, so the
+-- change of basis on the diagonal summand of Q preserves omega.
+planeParameters = {1_R,1_R,1_R,zb};
 chargeMatrices = new HashTable from {
-    "I"  => matrix apply(planeParameters,t -> {1_R,t,t^2}),
-    "II" => matrix apply(planeParameters,t -> {1_R,-t,t^2,-t^3})
+    "I"  => matrix apply(planeParameters,t -> {t^2,t,1_R}),
+    "II" => matrix apply(planeParameters,t -> {t^3,-t^2,t,-1_R})
     };
 fourPlanarFusionModules = new HashTable from apply({"I","II"}, label -> (
     d0 := fp#("d0" | label);
@@ -24,11 +26,15 @@ fourPlanarFusionModules = new HashTable from apply({"I","II"}, label -> (
     assert(d0*d1 == 0);
     assert(kernel d1 == 0);
     assert(kernel d0 == image d1);
+    pi := map(source omega,target d0,chargeMatrices#label);
+    assert(pi*d0 == 0 and omega*pi == 0);
+    assert(kernel pi == image d0);
+    assert(image pi == constraintData#"fusionKernel");
     fusionModule := coker d0;
     chargeMap := map(source omega,fusionModule,chargeMatrices#label);
     assert(isWellDefined chargeMap);
     assert(isInjective chargeMap);
     assert(image chargeMap == constraintData#"fusionKernel");
-    print("PASS variant " | label | ": exact in degrees 1 and 0; the plane-charge map identifies coker(d0) with ker(omega) over the integral Laurent ring.");
+    print("PASS variant " | label | ": the integral sequence 0 -> F1 -> F0 -> F-1 -> Q -> C -> 0 is exact; coker(d0) maps isomorphically onto ker(omega).");
     label => fusionModule
     ));

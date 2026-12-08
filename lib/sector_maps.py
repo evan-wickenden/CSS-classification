@@ -1,4 +1,4 @@
-"""Sector-preserving row maps between reduced binary constraint diagrams."""
+"""Orientation-preserving row maps between reduced binary constraint diagrams."""
 from lib.exact import binary_left_inverse, binary_nullspace, pack, subcolumns, transpose
 
 

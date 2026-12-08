@@ -7,14 +7,14 @@ Python 3.10+; standard library only. Run from any working directory:
 
 The integral 20 x 40 matrix omega_prime is constructed from the explicit
 global block formula in the "FCC decompositions" appendix of the manuscript.
-Its column sectors are (x,y,z,0,1,2,3), of widths (8,8,8,4,4,4,4).
+Its columns are grouped by orientation in the order (x,y,z,0,1,2,3), of widths (8,8,8,4,4,4,4).
 
 Checks performed:
-  * Over Z[1/2], the explicit rational L and sector-preserving R satisfy
+  * Over Z[1/2], the explicit rational L and orientation-preserving R satisfy
         (L omega_prime R)[row_order, column_order] = A^5 direct-sum B^5.
     Explicit inverses also have entries in Z[1/2]. Thus the same certificate
     specializes to every odd modulus, including composite moduli.
-  * Over F_2, explicit invertible L and sector-preserving R satisfy
+  * Over F_2, explicit invertible L and orientation-preserving R satisfy
         (L omega_prime R)[:, column_order] = A7 + B7 + C5 + C8
     where + denotes block direct sum, and all blocks are those in the draft.
 

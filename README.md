@@ -25,8 +25,10 @@ The runner works from any working directory. It checks prerequisites, runs all
 claim scripts and regression tests, and stops with a nonzero exit status at the
 first failure. Detailed output goes into `build/*.log`; `build/summary.tsv`
 records the result and elapsed seconds of each check, and `build/versions.txt`
-records the interpreter versions. The FCC decomposition script exports its
-JSON certificate to `build/fcc-decompositions.json`. Generated files are ignored by Git.
+records the interpreter versions. The runner compares both regenerated FCC JSON files
+with the published certificates. It replays the published 17-qubit presentation,
+reconstructs it in the output directory, and replays the reconstructed data.
+The integration was tested with Python 3.14.7 and Macaulay2 1.26.06.
 
 To select installed interpreters or another output directory:
 
@@ -46,16 +48,34 @@ From the repository root, run any Python program as
 `M2 --script scripts/NAME.m2`. No change of working directory is needed inside
 the scripts.
 
+### Section 7 calculations
+
+| Claim | Input | Script or argument | Result |
+| --- | --- | --- | --- |
+| FCC plane charges | The FCC model with simple-cubic translations | [Wickenden et al., Sec. V.F](https://arxiv.org/html/2412.14320v2#S5.SS6) | The plane-charge sequence and translation action used as input below. |
+| Coarse FCC reduction | The published charge formulas, blocked by 2n | [Derivation](docs/fcc-reduction.md) and [integral check](scripts/verify_fcc_reduction.py) | Extracts 8n−8 layers per {100} orientation and 2n−4 per {111} orientation. The retained matrix agrees entrywise with the decomposition input. [Certificate](certificates/fcc-reduction.json) |
+| Residual FCC decomposition | The reduced 20 × 40 integral matrix in one CSS sector | [Orientation-preserving basis changes](scripts/fcc_decompositions.py) | Five A and five B blocks over ℤ[1/2], or A₇, B₇, C₅ and C₈ over F₂, with explicit inverses. [Certificate](certificates/fcc-decompositions.json) |
+| Binary dualities | The four plane-charge constraint maps | [Dual homology](scripts/fcc_duality.m2) | The duals of the resolutions for B₇ and C₈ have homology only in degree −1, identified by mutually inverse Laurent-module maps with the kernels of A₇ and C₅, respectively. |
+| Chosen 17-qubit presentation | The short resolution of the C₅ kernel and its dual | [Construction](scripts/certify_presentation.m2) and [independent replay](scripts/replay_certificate.m2) | 8 X and 9 Z generators per cell. Replay checks commutation, both Lagrangian equalities, and inverse maps to the C₈ fusion kernel. [Matrices and maps](certificates/presentation-data.m2) |
+| Four-planar comparison | Both integral Laurent complexes and their charge maps in Appendix B | [Extended exact sequences](scripts/four_planar_resolutions.m2) | The two cokernels map isomorphically onto the same four-planar constraint kernel. The manuscript's universal coefficient argument gives the result for every n ≥ 2. |
+| Stable circuit equivalence | The decompositions and sector dualities above | Section 7 of the manuscript applies the sector-module circuit criterion | The ten odd-order blocks give ten four-planar X-cube codes. At order two, sector exchange gives two algebraic seven-planar X-cube codes and two copies of the new code, in addition to the extracted layers. |
+
+The decomposition uses blocking by 2n. The self-similar FCC renormalization step uses 2n+1.
+For the chosen 17-qubit presentation, the short dual complex represents the C₈ kernel.
+The raw polynomial resolution of that kernel used by the duality check has 18
+generators in physical degree zero. The [presentation notes](docs/seven-planar-presentation.md)
+explain the choice and the role of the basis-dependent Hom-generator sum in reconstruction.
+The exported matrices can be replayed directly.
+
+### Additional programs
+
 | Program | Verified result |
 | --- | --- |
-| [`fcc_decompositions.py`](scripts/fcc_decompositions.py) | The reduced integral FCC matrix is 20 × 40, with sector widths (8,8,8,4,4,4,4). Exact basis changes over Z[1/2] give five copies each of A and B for every odd fusion order. Over F₂ it splits as A₇ ⊕ B₇ ⊕ C₅ ⊕ C₈. All inverse matrices and sector restrictions are checked. |
 | [`kernel_C5.m2`](scripts/kernel_C5.m2) | Computes S(5) = ker C₅ over **F₂[x,y,z]**. The pruned presentation has 9 generators and 17 relations. Checks the embedding into the 13 plane-charge coordinates and an independent generating set. |
-| [`fcc_C5_resolution.m2`](scripts/fcc_C5_resolution.m2) | Verifies a free resolution of S(5) with ranks (9,17,8), homology S(5) in degree zero and zero otherwise. After the fusion-degree shift this gives the manuscript's 17-qubit, 17-stabilizer presentation. No minimality assertion is needed. |
-| [`fcc_duality.m2`](scripts/fcc_duality.m2) | Computes H₋₁(F(8)♯) ≅ S(5), and the analogous B₇ → A₇ identity, with all other homology zero. Localizes polynomial resolutions, applies the antipode to the dual, and prints explicit isomorphisms and inverses with both compositions checked. |
+| [`fcc_C5_resolution.m2`](scripts/fcc_C5_resolution.m2) | Verifies a free resolution of S(5) with ranks (9,17,8), homology S(5) in degree zero and zero otherwise. |
 | [`weighted_qss_C5_C8.m2`](scripts/weighted_qss_C5_C8.m2) | Computes the two n = 2 weighted-QSS sequences below, independently as finite abelian groups and as polynomial modules, and checks agreement. |
 | [`weighted_qss_C5.m2`](scripts/weighted_qss_C5.m2) | Retains the original C₅ entry point using the shared implementation. |
 | [`weighted_qss_FCC_n4.m2`](scripts/weighted_qss_FCC_n4.m2) | Computes the reduced FCC sequence at n = 4, independently by the finite and polynomial methods. Checks the expected one-sector sequence below; the full FCC sequence is its termwise double by self-duality. |
-| [`four_planar_resolutions.m2`](scripts/four_planar_resolutions.m2) | Checks exactness in degrees 1 and 0 over the integral Laurent ring and identifies both cokernels of d₀ with the kernel of the four-planar constraint map. |
 | [`characteristic_ideals.m2`](scripts/characteristic_ideals.m2) | Computes the characteristic ideals for the two four-planar presentations over the integral Laurent ring, using all minors at the largest nonzero minor size. See the exact outputs below. |
 
 ### FCC decomposition certificate
@@ -222,11 +242,10 @@ presentations.
 
 ## Scope
 
-The Python computation starts from the reduced FCC constraint matrix.
-The basis used for each plane orientation is documented in
-[`omega_prime()`](models/fcc.py). The script verifies the subsequent
-basis changes over Z[1/2] and F₂. The manuscript explains how the resulting
-decompositions give circuit equivalences.
+The FCC reduction starts from the published plane-charge sequence. Its output uses
+the orientation order and retained basis documented in [`omega_prime()`](models/fcc.py).
+The seven-planar X-cube factors in Section 7 are defined by their algebraic sector data.
+The physical circuit-existence claim follows from the manuscript's characterization theorem.
 
 The C₅ kernel, its resolution, and polynomial weighted-QSS checks use polynomial
 rings without globally inverting x, y, z. The dual-homology calculation
