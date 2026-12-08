@@ -5,7 +5,7 @@ manuscript's FCC appendix. Binary component matrices are kept here once,
 so both executable computations and future model checks share the same data.
 Every function returns fresh matrix lists.
 """
-from lib.exact import identity, zeros, block_matrix, block_diagonal, matmul, subcolumns
+from lib.exact import identity, zeros, block_matrix, block_diagonal
 
 SECTORS = ["x", "y", "z", "0", "1", "2", "3"]
 WIDTHS = [8,8,8,4,4,4,4]
@@ -15,7 +15,15 @@ COMPONENT_WIDTHS = [[1]*7,[1]*7,[3,3,3,1,1,1,1],[3,3,3,1,1,1,1]]
 COMPONENT_NAMES = ['A7','B7','C5','C8']
 
 def omega_prime():
-    """The manuscript's integral global block formula, with I = I_4."""
+    """The manuscript's integral global block formula, with I = I_4.
+
+    Let t denote the transverse shift in each orientation. In each {100}
+    sector, the first four columns correspond to the four retained generators
+    q, and the next four to (t-1)q, with the differences signed and ordered
+    to give the identity in the fourth block row. In each {111} sector,
+    the columns correspond, in order, to s, t s, (1+t)^2 s, and
+    (t-1)(1+t)^2 s for the plane charge generator s.
+    """
     I, Z = identity(4), zeros(4, 4)
     F = [[1 if i == j else -1 for j in range(4)] for i in range(4)]
     E = [[F[i][j] - I[i][j] for j in range(4)] for i in range(4)]
@@ -74,31 +82,3 @@ def binary_target():
     inverse_order = [sector_order.index(i) for i in range(40)]
     assert [[row[i] for i in inverse_order] for row in partitioned] == target
     return blocks, target, partitioned, inverse_order
-
-
-
-def integral_sector_data():
-    """Return the seven integral blocks together with integral left inverses."""
-    omega = omega_prime()
-    result = []
-    for sector,(start,width) in enumerate(zip(STARTS,WIDTHS)):
-        B = subcolumns(omega,start,width)
-        if sector < 3:
-            pivot_rows = list(range(4*sector,4*sector+4))+list(range(12,16))
-            L = [[int(j==pivot_rows[i]) for j in range(20)] for i in range(width)]
-        else:
-            a = sector-3
-            j = (a+1)%4
-            L = zeros(4,20)
-            L[0][16+a] = 1
-            L[1][a] = L[1][j] = 1
-            L[2][j] = -1
-            L[3][j],L[3][12+j] = 1,-1
-        assert matmul(L,B) == identity(width)
-        result.append({'B':B,'left_inverse':L})
-    return result
-
-
-def characteristic_vector():
-    """Common invariant line for the image of E4 in E2, in the d row block."""
-    return [0]*12+[1]*4+[0]*4

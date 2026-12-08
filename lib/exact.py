@@ -194,10 +194,6 @@ def reduce_vector(v, pivots):
     return v
 
 
-def span_basis(vectors):
-    return list(echelon(vectors).values())
-
-
 def nullspace(rows, ncols):
     """Compatibility name for the checked packed-binary nullspace routine."""
     return binary_nullspace(rows,ncols)
@@ -303,11 +299,3 @@ def solve_mod2_mod4(A):
         'equation_rank_mod2': n - len(E2),
         'lifting_obstruction_rank': len(E2) - len(image),
     }
-
-
-
-def reshape(values, size):
-    """Reshape a row-major vector into a square size x size matrix."""
-    if len(values) != size*size:
-        raise ValueError("matrix vector must have size squared entries")
-    return [values[i*size:(i+1)*size] for i in range(size)]

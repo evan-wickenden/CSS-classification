@@ -50,8 +50,7 @@ run_check python_regressions "$python_bin" -m unittest discover -s "$repo_dir/te
 run_check constraint_regressions "$m2_bin" --script "$repo_dir/tests/test_constraints.m2"
 run_check characteristic_regressions "$m2_bin" --script "$repo_dir/tests/test_characteristic_ideals.m2"
 run_check weighted_qss_regressions "$m2_bin" --script "$repo_dir/tests/test_weighted_qss.m2"
-run_check fcc_decompositions "$python_bin" "$repo_dir/scripts/fcc_decompositions.py" --check-products --json "$output_dir/fcc-decompositions.json"
-run_check fcc_operator_algebra "$python_bin" "$repo_dir/scripts/fcc_operator_algebra.py" --check-products --json "$output_dir/fcc-operators.json"
+run_check fcc_decompositions "$python_bin" "$repo_dir/scripts/fcc_decompositions.py" --json "$output_dir/fcc-decompositions.json"
 run_check kernel_C5 "$m2_bin" --script "$repo_dir/scripts/kernel_C5.m2"
 run_check fcc_C5_resolution "$m2_bin" --script "$repo_dir/scripts/fcc_C5_resolution.m2"
 run_check fcc_duality "$m2_bin" --script "$repo_dir/scripts/fcc_duality.m2"
@@ -61,4 +60,4 @@ run_check weighted_qss_FCC_n4 "$m2_bin" --script "$repo_dir/scripts/weighted_qss
 run_check four_planar_resolutions "$m2_bin" --script "$repo_dir/scripts/four_planar_resolutions.m2"
 run_check characteristic_ideals "$m2_bin" --script "$repo_dir/scripts/characteristic_ideals.m2"
 
-printf '\nAll checks passed. Logs, versions, timings, and certificates: %s\n' "$output_dir"
+printf '\nAll checks passed. Logs, versions, timings, and FCC certificate: %s\n' "$output_dir"

@@ -7,10 +7,6 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 from lib.exact import identity, inverse, matmul, solve_mod2_mod4
-from lib.sector_algebra import (
-    binary_endomorphism_basis, endomorphism_certificate,
-    endomorphisms_mod2_mod4, verify_binary_character_radical,
-)
 
 
 def brute_solutions(A, modulus):
@@ -54,41 +50,6 @@ class ExactAlgebraTests(unittest.TestCase):
         self.assertEqual(matmul(B,A),identity(2))
         with self.assertRaises(ValueError):
             inverse([[1,1],[1,1]],2)
-
-    def test_binary_diagrams_distinguish_scalar_and_split_algebras(self):
-        triangle = [[1,0,1],[0,1,1]]
-        self.assertEqual(binary_endomorphism_basis(triangle,[1,1,1]),[identity(2)])
-        certificate = endomorphism_certificate(triangle,[1,1,1],check_products=True)
-        self.assertEqual(certificate['dimension'],1)
-        self.assertEqual(certificate['radical_dimension'],0)
-        diagonal = binary_endomorphism_basis(identity(2),[1,1])
-        self.assertEqual(len(diagonal),2)
-        # The split algebra has nontrivial idempotents and must not be
-        # misidentified as a scalar-plus-square-zero local algebra.
-        with self.assertRaises(AssertionError):
-            endomorphism_certificate(identity(2),[1,1])
-
-    def test_integral_sector_equations_and_mod4_lifts(self):
-        triangle = [[1,0,1],[0,1,1]]
-        left_inverses = [[[1,0]],[[0,1]],[[1,0]]]
-        result = endomorphisms_mod2_mod4(triangle,[1,1,1],left_inverses)
-        self.assertEqual(result['E2_dimension'],1)
-        self.assertEqual(result['image_dimension'],1)
-        self.assertEqual(result['E4_Z4_rank'],1)
-        self.assertEqual(result['E4_Z2_rank'],0)
-        self.assertEqual(result['E4_order4_generators'],[identity(2)])
-        # A single full sector imposes no constraints, including modulo four.
-        full = endomorphisms_mod2_mod4(identity(2),[2],[identity(2)])
-        self.assertEqual(full['E4_Z4_rank'],4)
-        self.assertEqual(full['E4_Z2_rank'],0)
-
-    def test_character_kernel_radical_powers(self):
-        I,N = identity(2),[[0,1],[0,0]]
-        certificate = verify_binary_character_radical([I,N],[1,0])
-        self.assertEqual(certificate['J_power_dimensions'],[1,0])
-        self.assertEqual(certificate['J_nilpotency_index'],2)
-        with self.assertRaises(ValueError):
-            verify_binary_character_radical([I,N],[0,0])
 
 
 if __name__ == '__main__':

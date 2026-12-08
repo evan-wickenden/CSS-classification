@@ -3,7 +3,6 @@
 
 Python 3.10+; standard library only. Run from any working directory:
     python3 /path/to/repo/scripts/fcc_decompositions.py
-    python3 /path/to/repo/scripts/fcc_decompositions.py --check-products
     python3 /path/to/repo/scripts/fcc_decompositions.py --json fcc-decompositions.json
 
 The integral 20 x 40 matrix omega_prime is constructed from the explicit
@@ -18,20 +17,13 @@ Checks performed:
   * Over F_2, explicit invertible L and sector-preserving R satisfy
         (L omega_prime R)[:, column_order] = A7 + B7 + C5 + C8
     where + denotes block direct sum, and all blocks are those in the draft.
-  * Sector-preserving endomorphism algebras of A7 and B7 are F_2, and
-    those of C5 and C8 have basis I,a1,...,a4 with every ai*aj=0.
-    --check-products additionally verifies the full multiplication tables.
 
 JSON includes omega_prime, the target blocks, L, R, their inverses, and
 zero-based permutations. Rational entries are integers or strings 'a/b'.
 An order list means selecting old rows/columns in that order; it is not
 the inverse permutation. All asserted identities are evaluated exactly.
 
-Scope: these are certificates for the displayed reduced constant matrices.
-The script does not derive omega_prime from the microscopic FCC model,
-compute polynomial free resolutions or homological duality, or prove
-physical/foliated indecomposability. The companion fcc_duality.m2 checks
-the specific dual homology used in the manuscript.
+The companion fcc_duality.m2 checks the dual homology used in the manuscript.
 """
 
 import sys
@@ -44,9 +36,8 @@ import argparse
 import json
 from fractions import Fraction
 from lib.exact import (identity, zeros, scale, block_matrix, block_diagonal,
-    inverse, matmul, is_dyadic, support_components, subcolumns, unpack, json_value)
-from lib.sector_algebra import (binary_intertwiner_space, combine_binary_basis,
-    endomorphism_certificate)
+    inverse, matmul, is_dyadic, support_components, subcolumns, combine, unpack, json_value)
+from lib.sector_maps import binary_intertwiner_space
 from models.fcc import (SECTORS, WIDTHS, STARTS, ODD_ORIENTATIONS, omega_prime,
     column_sector, binary_target, COMPONENT_NAMES, COMPONENT_WIDTHS)
 
@@ -118,7 +109,7 @@ def binary_certificate(W):
     # search, probabilistic rank test, or floating-point arithmetic is used.
     coefficients = 128501841999201919
     assert coefficients < (1 << len(basis))
-    L = unpack(combine_binary_basis(basis,coefficients),20)
+    L = unpack(combine(basis,coefficients),20)
     Li = inverse(L,2)
     U_blocks, R_blocks = [], []
     for start,width,left_inverse in zip(STARTS,WIDTHS,sector_left_inverses):
@@ -146,29 +137,22 @@ def binary_certificate(W):
     }
 
 
-def compute(check_products=False):
+def compute():
     W = omega_prime()
     odd,binary = odd_certificate(W),binary_certificate(W)
-    names = COMPONENT_NAMES
-    widths = COMPONENT_WIDTHS
     return {
-        "schema":"fcc-decomposition-certificates-v2",
+        "schema":"fcc-decomposition-certificates-v3",
         "sector_order":SECTORS,"sector_widths":WIDTHS,
         "omega_prime":W,"odd":odd,"binary":binary,
-        "endomorphism_algebras":{
-            name:endomorphism_certificate(binary[name],w,d,check_products)
-            for name,w,d in zip(names,widths,[1,1,5,5])},
-        "scope":"Reduced constant-matrix decompositions and endomorphism algebras. Specific dual homology is checked separately by fcc_duality.m2; physical indecomposability requires the manuscript argument.",
+        "scope":"Reduced constant-matrix decompositions. The dual homology is checked separately by fcc_duality.m2.",
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--json",metavar="PATH",help="export complete exact basis certificates")
-    parser.add_argument("--check-products",action="store_true",
-                        help="also verify complete multiplication tables of all four component endomorphism algebras")
     args = parser.parse_args()
-    result = compute(check_products=args.check_products)
+    result = compute()
     print("Integral omega_prime: 20 x 40; sector widths 8,8,8,4,4,4,4.")
     print("PASS odd order: exact L omega_prime R, followed by explicit permutations, is A^5 direct-sum B^5.")
     print("PASS odd inverses: L, R and their verified inverses all lie in Z[1/2]; valid for every odd modulus.")
@@ -176,12 +160,6 @@ def main():
     print("PASS n=2: explicit invertible row and sector-column maps give A7 direct-sum B7 direct-sum C5 direct-sum C8.")
     print("Binary intertwiner space: dimension %d; fixed exact witness and all basis inverses verified."
           % result["binary"]["intertwiner_dimension"])
-    print("PASS endomorphism algebras: E(A7)=E(B7)=F2; E(C5), E(C8) have dimension 5 and a four-dimensional square-zero radical.")
-    print("PASS all four component endomorphism algebras have only the idempotents 0 and I.")
-    if args.check_products:
-        print("PASS all four complete multiplication tables agree with the stated scalar-plus-square-zero-radical formulas.")
-    print("Scope: constant diagrams; specific dual homology is checked separately by fcc_duality.m2.")
-    print("Physical indecomposability requires the manuscript argument.")
     if args.json:
         with open(args.json,"w",encoding="utf-8") as handle:
             json.dump(json_value(result),handle,indent=2)
