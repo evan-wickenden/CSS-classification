@@ -17,14 +17,9 @@ S8Laurent = coker sub(presentation(c8Data#"fusionModule"),L);
 C5duality = twistedDualHomologyData(c5Data#"fusionModule",anti);
 assert(C5duality#"resolutionRanks" == {9,17,8});
 H = C5duality#"homologyByDegree"#(-1);
-homModule = Hom(H,S8Laurent);
-chosenHomGenerators = {1,2,3,4,9,15,18,22,28,31,32,37,40,45,48,49,50,53,56,57,58};
-iso = sum(chosenHomGenerators,j -> homomorphism homModule_{j});
-assert(isWellDefined iso and isInjective iso and isSurjective iso);
-inv = id_S8Laurent // iso;
-assert isWellDefined inv;
-assert(kernel iso == 0 and coker iso == 0);
-assert(iso*inv == id_S8Laurent and inv*iso == id_H);
+homWitness = findInvertibleHomGenerator(H,S8Laurent);
+iso = homWitness#"isomorphism";
+inv = homWitness#"inverse";
 scan(C5duality#"checkedHomologyDegrees",j -> if j != -1 then
     assert(C5duality#"homologyByDegree"#j == 0));
 F5 = C5duality#"fusionResolution";

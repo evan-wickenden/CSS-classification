@@ -21,9 +21,14 @@ fromQuotients = constraintFromPlaneChargeMaps{id_Sdiagonal,id_Sdiagonal};
 assert(qssCyclicFactors(fromQuotients#"constraintModule") == {4});
 fromKernels = constraintFromFusionKernels(Sdiagonal,{kernel id_Sdiagonal,kernel id_Sdiagonal});
 assert(qssCyclicFactors(fromKernels#"constraintModule") == {4});
+R = (ZZ/2)[x,y,z];
+-- In source order (z+,x+,y+,3), Eq. (79) specifies the transverse actions
+-- of x,y,z on each diagonal charge. Their kernels are the four plane ideals.
+T = (ZZ/2)[t,u]/ideal(t*u-1);
+diagonalActions = {{t,t,u},{u,t,t},{t,u,t},{u,u,u}};
+assert(apply(diagonalActions,images -> kernel map(T,R,images)) == drop(fccPlaneIdeals R,3));
 -- Recover the actual C5 constraint from its polynomial fusion module and
 -- sector quotient maps; this checks C and S are not interchanged in the API.
-R = (ZZ/2)[x,y,z];
 c5Data = augmentationConstraintData(fccC5Integer,fccPlaneIdeals R,
     fccSmallSectorColumns,fccAugmentationIdeal R);
 Q5 = c5Data#"planeChargeModule";

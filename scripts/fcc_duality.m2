@@ -20,6 +20,8 @@ assert(anti x * sub(x,L) == 1 and anti y * sub(y,L) == 1 and anti z * sub(z,L) =
 S5Laurent = coker sub(presentation(c5Data#"fusionModule"),L);
 SA7Laurent = coker sub(presentation(a7Data#"fusionModule"),L);
 C8duality = certifyExplicitDuality(c8Data#"fusionModule",S5Laurent,anti);
+-- Appendix B.2 gives the ranks of this particular polynomial resolution.
+assert(C8duality#"resolutionRanks" == {8,18,10});
 B7duality = certifyExplicitDuality(b7Data#"fusionModule",SA7Laurent,anti);
 printDualityCertificate("C8 -> C5",C8duality);
 printDualityCertificate("B7 -> A7",B7duality);

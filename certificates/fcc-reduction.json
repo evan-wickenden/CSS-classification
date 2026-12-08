@@ -3,11 +3,23 @@
   "source": "arXiv:2412.14320v2 Eqs. (81)--(88)",
   "constraint_basis": "q_x[0:4],q_y[0:4],q_z[0:4],d[0:4],s[0:4]",
   "source_alpha": "(z+,x+,y+,3)",
-  "manuscript_alpha_to_source": [
-    3,
-    2,
-    1,
-    0
+  "diagonal_plane_signs": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1
+    ]
   ],
   "translation_matrices": [
     [

@@ -7,9 +7,10 @@ fccXcubeSectorColumns = apply(7,j->{j});
 fccPlaneIdeals = rr -> (
     if numgens rr != 3 then error "The FCC polynomial presentation needs three translation variables.";
     xx := rr_0; yy := rr_1; zz := rr_2;
+    -- Source order (++,+-,-+,--): the in-plane translations are z*x^s, z*y^t.
     {ideal(yy-1,zz-1),ideal(zz-1,xx-1),ideal(xx-1,yy-1),
-     ideal(zz-xx,zz-yy),ideal(zz-xx,yy*zz-1),
-     ideal(xx*zz-1,zz-yy),ideal(xx*zz-1,yy*zz-1)}
+     ideal(xx*zz-1,yy*zz-1),ideal(xx*zz-1,zz-yy),
+     ideal(zz-xx,yy*zz-1),ideal(zz-xx,zz-yy)}
     );
 fccAugmentationIdeal = rr -> ideal apply(gens rr,tt->tt-1);
 fccC5Integer = matrix(ZZ,{

@@ -17,7 +17,9 @@ COMPONENT_NAMES = ['A7','B7','C5','C8']
 def omega_prime():
     """The manuscript's integral global block formula, with I = I_4.
 
-    Let t denote the transverse shift in each orientation. In each {100}
+    Diagonal labels 0, 1, 2, 3 have plane generators zx^sigma, zy^tau
+    with (sigma, tau) ordered (++,+-,-+,--). Let t denote the transverse
+    shift in each orientation. In each {100}
     sector, the first four columns correspond to the four retained generators
     q, and the next four to (t-1)q, with the differences signed and ordered
     to give the identity in the fourth block row. In each {111} sector,

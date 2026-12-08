@@ -64,7 +64,7 @@ The decomposition uses blocking by 2n. The self-similar FCC renormalization step
 For the chosen 17-qubit presentation, the short dual complex represents the C₈ kernel.
 The raw polynomial resolution of that kernel used by the duality check has 18
 generators in physical degree zero. The [presentation notes](docs/seven-planar-presentation.md)
-explain the choice and the role of the basis-dependent Hom-generator sum in reconstruction.
+explain this choice and how to replay the maps certifying duality.
 The exported matrices can be replayed directly.
 
 ### Additional programs
@@ -242,8 +242,10 @@ presentations.
 
 ## Scope
 
-The FCC reduction starts from the published plane-charge sequence. Its output uses
-the orientation order and retained basis documented in [`omega_prime()`](models/fcc.py).
+The FCC reduction uses the diagonal labels of the published plane-charge sequence.
+Labels $0,1,2,3$ correspond to $(++,+-,-+,--)$. For signs $\sigma,\tau$, the translations
+$zx^\sigma$ and $zy^\tau$ act trivially on the corresponding plane charges.
+The retained basis is documented in [the derivation](docs/fcc-reduction.md).
 The seven-planar X-cube factors in Section 7 are defined by their algebraic sector data.
 The physical circuit-existence claim follows from the manuscript's characterization theorem.
 

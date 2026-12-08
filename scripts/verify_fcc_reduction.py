@@ -113,6 +113,11 @@ def verify_interpolation(image):
 
 def compute():
     translations = verify_translations()
+    # zx^sigma and zy^tau have zero transverse displacement on diagonal a.
+    diagonal_signs = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+    for a, (sigma, tau) in enumerate(diagonal_signs):
+        assert epsilon(2, a) + sigma * epsilon(0, a) == 0
+        assert epsilon(2, a) + tau * epsilon(1, a) == 0
     columns = []
     for mu in range(3):
         for a in range(4):
@@ -143,22 +148,15 @@ def compute():
     assert all(entry.denominator == 1 for row in inverse_change for entry in row)
     integral_inverse = [[int(entry) for entry in row] for row in inverse_change]
 
-    # Convert both source and target indices to manuscript order. The resulting
-    # map must equal the input used by the separate decomposition calculation.
-    alpha_relabel = [3, 2, 1, 0]
-    row_order = [4*block + a for block in range(5) for a in alpha_relabel]
-    column_order = [8*mu + 4*k + a for mu in range(3) for k in range(2) for a in alpha_relabel]
-    column_order.extend(24 + 4*a + k for a in alpha_relabel for k in range(4))
-    source_order = matmul(retained, change)
-    reduced = [[source_order[i][j] for j in column_order] for i in row_order]
+    reduced = matmul(retained, change)
     assert SECTORS == ["x", "y", "z", "0", "1", "2", "3"] and WIDTHS == [8, 8, 8, 4, 4, 4, 4]
-    assert reduced == source_order == omega_prime()
+    assert reduced == omega_prime()
     return {
         "authorship": "Codex, 2026-12-08; agent-generated exact certificate at Mike's request.",
         "source": "arXiv:2412.14320v2 Eqs. (81)--(88)",
         "constraint_basis": "q_x[0:4],q_y[0:4],q_z[0:4],d[0:4],s[0:4]",
         "source_alpha": "(z+,x+,y+,3)",
-        "manuscript_alpha_to_source": alpha_relabel,
+        "diagonal_plane_signs": diagonal_signs,
         "translation_matrices": translations,
         "retained_monomial_matrix": retained,
         "retained_basis_change": change,
@@ -173,7 +171,7 @@ def main():
     args = parser.parse_args()
     certificate = compute()
     print("PASS: commuting translations, (U^2-I)^2=0, equivariance and interpolation over the integers.")
-    print("PASS: the unimodular retained basis and orientation relabeling give the decomposition input exactly.")
+    print("PASS: the diagonal plane signs and reduced matrix agree with the source labels in order.")
     if args.json:
         args.json.write_text(json.dumps(certificate, indent=2) + "\n", encoding="utf-8")
         print(f"Wrote {args.json}")

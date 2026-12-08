@@ -31,7 +31,7 @@ its differentials as `a` (9 × 17) and `b` (17 × 8). The dual complex
 `G = D(F5)` has differentials `b†` and `a†`, where the dagger transposes and
 inverts translations. Its homology is `S8` in degree −1 and zero elsewhere.
 Thus `G` is a choice of `F8`. The separate [C8 duality check](../scripts/fcc_duality.m2)
-uses the raw polynomial resolution of `S8`, with ranks 8, 18, 11, 1.
+uses the raw polynomial resolution of `S8`, with ranks 8, 18, 10.
 
 The [replay](../scripts/replay_certificate.m2) verifies the stabilizer
 matrices `sigmaX = b` and `sigmaZ = a†`, their commutation and injectivity,
@@ -39,13 +39,10 @@ and both Lagrangian kernel/image equalities. It reconstructs the target
 `S8` from its defining constraints and verifies the two inverse identities
 for the exported maps between `coker(b†)` and `S8`.
 
-The construction uses a recorded sum of Hom generators to obtain the
-isomorphism. The helper `findInvertibleHomGenerator` examines individual
-generators, so it can miss an isomorphism of this form. The generator indices
-depend on Macaulay2's basis choices. The export incorporates the change from
-the pruned homology presentation back to the actual cokernel, which lets
-the replay check the maps directly, independently of the resolution and
-Hom-generator search.
+The construction searches the generators of the Laurent-module Hom from the
+dual homology to `S8` and finds one that is an isomorphism. It computes an
+inverse and checks both compositions. The export expresses these maps on the
+actual cokernel of `b†`, so the replay can check them directly.
 
 Codex produced the original construction, export, and replay at Mike's
 request for the Section 7 revision in December 2026.

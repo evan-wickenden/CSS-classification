@@ -8,7 +8,7 @@ We start with the FCC plane-charge exact sequence in the $Z$ sector, labeled by 
 
 Fix $D=\mathbb Z/n$ with $n\geq 2$. Restrict the FCC translation group $\langle xy,yz,zx\rangle$ to the simple cubic sublattice $\langle x^2,y^2,z^2\rangle$. For each of the three $\{100\}$ orientations $\mu=x,y,z$, the plane-charge module has four Laurent generators $q_{\mu a}$. Each of the four $\{111\}$ orientations has one Laurent generator $s_a$. In each orientation $t$ denotes the transverse translation. The constraint module is free over $D$ on the twenty generators $\mathfrak q_{\mu a},\mathfrak d_a,\mathfrak s_a$.
 
-The source orders its diagonal labels as $(0,1,2,3)=(z^+,x^+,y^+,3)$. For $(\mu,\nu,\rho)$ a cyclic permutation of $(x,y,z)$, let $a^\mu$ be the image of $a$ under the permutation $(\mu^+\ 3)(\nu^+\ \rho^+)$. Set $\varepsilon_{\mu a}=-1$ for $a=\mu^+$ or $3$, and $+1$ otherwise. Write $\mathfrak q_a=\sum_\mu\mathfrak q_{\mu a}$ and let $\mathfrak q,\mathfrak d,\mathfrak s$ denote the sums of $\mathfrak q_a,\mathfrak d_a,\mathfrak s_a$ over all four values of $a$.
+We use the source's diagonal labels $(0,1,2,3)=(z^+,x^+,y^+,3)=(++,+-,-+,--)$. The signs $(\sigma,\tau)$ specify the planar generators $zx^\sigma,zy^\tau$, so the corresponding Laurent plane ideal is $(1-zx^\sigma,1-zy^\tau)$. For $(\mu,\nu,\rho)$ a cyclic permutation of $(x,y,z)$, let $a^\mu$ be the image of $a$ under the permutation $(\mu^+\ 3)(\nu^+\ \rho^+)$. Set $\varepsilon_{\mu a}=-1$ for $a=\mu^+$ or $3$, and $+1$ otherwise. Write $\mathfrak q_a=\sum_\mu\mathfrak q_{\mu a}$ and let $\mathfrak q,\mathfrak d,\mathfrak s$ denote the sums of $\mathfrak q_a,\mathfrak d_a,\mathfrak s_a$ over all four values of $a$.
 
 The source gives the constraint images of the translates:
 
@@ -101,12 +101,6 @@ $$
 
 Here $e_a$ is the $a$th standard basis vector. Since coarse translations act trivially on the target, $\omega|_{Q'}$ first augments each $T_a$ coordinate at $u=1$, then applies the matrix.
 
-## Diagonal orientation labels
-
-The source specifies the diagonal planar subgroups by $zx^{\pm1},zy^{\pm1}$, whereas the manuscript specifies their ideals by $z-x^{\pm1},z-y^{\pm1}$. For source label $a=0$, $z$ acts inversely to $x$ and $y$. For $a=3$, all three translations act alike. The manuscript's $(++,+-,-+,--)$ ordering therefore corresponds to the source labels $(3,2,1,0)$.
-
-Apply this reversal to the four $a$ coordinates in every $\mathfrak q_{\mu a},\mathfrak d_a,\mathfrak s_a$ block and in the corresponding retained domain basis. Both $F$ and $E$ are invariant under simultaneous row and column permutations of their four labels. The script verifies the resulting equality and compares every entry in manuscript order with the matrix supplied by `models.fcc.omega_prime()` to the decomposition script.
-
 ## Reproduction
 
 Run these commands from the suite root:
@@ -117,4 +111,4 @@ python3 scripts/verify_fcc_reduction.py --json build/fcc-reduction.json
 cmp build/fcc-reduction.json certificates/fcc-reduction.json
 ```
 
-Omitting `--json` runs all checks in memory. The certificate records the translation matrices, the raw retained matrix, the basis change and inverse, the reduced matrix, and the diagonal-label conversion. Its contents reproduce the Section 7 handoff export byte for byte. The [FCC decomposition script](../scripts/fcc_decompositions.py) checks the subsequent decomposition of this matrix.
+Omitting `--json` runs all checks in memory. The certificate records the diagonal plane signs, the translation matrices, the raw retained matrix, the basis change and inverse, and the reduced matrix. The script checks that the two planar generators have zero transverse displacement for each diagonal label and that the reduced matrix agrees entrywise with the input to the [FCC decomposition script](../scripts/fcc_decompositions.py).
