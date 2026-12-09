@@ -28,22 +28,16 @@ Set $L=2n$ and pass to $\langle x^{2L},y^{2L},z^{2L}\rangle$. In each orientatio
 
 The constraint images above are $L$-periodic modulo $n$, so all coarse translations act trivially on the constraint module. Equivalently, the source translation matrices $U_x,U_y,U_z$ obey $(U_\mu^2-I)^2=0$ over the integers, giving $U_\mu^{2n}=I+n(U_\mu^2-I)\equiv I\bmod n$. The script checks nilpotence, commutation, and equivariance over the integers. The self-similar RG step in the source uses a different blocking factor of $2n+1$.
 
-For each $q_{\mu a}$, retain $q_{\mu a}$ and $tq_{\mu a}$. Replace every other residue-basis vector by
-
-$$
-p_{\mu a,k}=t^kq_{\mu a}-(1-k)q_{\mu a}-k t q_{\mu a},\qquad 2\leq k<L.
-$$
-
-These generators lie in $\ker\omega$ because $\omega(t^kq_{\mu a})$ is affine in $k$. For each $s_a$, retain $s_a,ts_a,t^2s_a,t^3s_a$. For each remaining exponent less than $L$, take
+Retain the first two translates of each Cartesian generator $q_{\mu a}$ and the first four of each diagonal generator $s_a$. Replace the remaining translates by the physical planons identified in [*Planon-modular fracton orders*, §V.6](https://arxiv.org/html/2412.14320v2#S5.E79).
 
 $$
 \begin{aligned}
-p_{a,2r}&=t^{2r}s_a-(1-r)s_a-r t^2s_a,\\
-p_{a,2r+1}&=t^{2r+1}s_a-(1-r)ts_a-r t^3s_a,\qquad r\geq 2.
+t^kq_{\mu a}&\longmapsto t^{k-2}(1-t)^2q_{\mu a}, &&2\leq k<L,\\
+t^ks_a&\longmapsto t^{k-4}(1-t^2)^2s_a, &&4\leq k<L.
 \end{aligned}
 $$
 
-These generators also lie in $\ker\omega$ because $\omega(t^ks_a)$ is affine in $r$ within each parity. Both changes of basis are triangular with diagonal entries one over $T$, hence invertible at every fusion order. For $n=2$, all four diagonal generators are retained.
+The constraint map kills these second differences because its Cartesian images are affine in $k$, and its diagonal images are affine in $r$ for $k=2r$ and $k=2r+1$ separately. In each replacement the original translate appears with coefficient one. The other terms have smaller exponents, so we can recover the original basis recursively in increasing order of $k$ for every $n$. At $n=2$ we retain all four diagonal translates.
 
 Writing $T_\mu$ and $T_a$ for the respective transverse rings, the retained generators span $Q'$ and the replacement generators span $P$, with
 
@@ -111,4 +105,4 @@ python3 scripts/verify_fcc_reduction.py --json build/fcc-reduction.json
 cmp build/fcc-reduction.json certificates/fcc-reduction.json
 ```
 
-Omitting `--json` runs all checks in memory. The certificate records the diagonal plane signs, the translation matrices, the raw retained matrix, the basis change and inverse, and the reduced matrix. The script checks that the two planar generators have zero transverse displacement for each diagonal label and that the reduced matrix agrees entrywise with the input to the [FCC decomposition script](../scripts/fcc_decompositions.py).
+Omitting `--json` runs all checks in memory. The certificate records the diagonal plane signs, the translation matrices, the coefficients of both planon polynomials in ascending powers of $t$, the raw retained matrix, the retained basis change and inverse, and the reduced matrix. The script checks that the two planar generators have zero transverse displacement for each diagonal label and that the reduced matrix agrees entrywise with the input to the [FCC decomposition script](../scripts/fcc_decompositions.py).

@@ -100,15 +100,15 @@ def verify_translations():
     return translations
 
 
-def verify_interpolation(image):
-    """The planon replacements have zero image in each affine sequence."""
-    first, second = image(0), image(1)
-    # The residue with index k=r+2 is replaced by itself minus the
-    # interpolation through k=0,1. Its image is affine in r.
-    def residual(r):
-        k = r + 2
-        return add(image(k), scale(k-1, first), scale(-k, second))
-    assert affine_coefficients(residual) == zeros(2, 20)
+def verify_planon_translates(image, coefficients, period):
+    """Check the planon polynomial and all its translates over the integers."""
+    # Monicity recovers each replaced translate from earlier ones.
+    assert coefficients[0] == coefficients[-1] == 1
+    # On each congruence class the constraint image is affine in the number
+    # of periods, so its first two values determine all translates.
+    for shift in range(2 * period):
+        terms = [scale(c, image(shift + j)) for j, c in enumerate(coefficients) if c]
+        assert add(*terms) == [0] * 20
 
 
 def compute():
@@ -118,15 +118,18 @@ def compute():
     for a, (sigma, tau) in enumerate(diagonal_signs):
         assert epsilon(2, a) + sigma * epsilon(0, a) == 0
         assert epsilon(2, a) + tau * epsilon(1, a) == 0
+    # Coefficients in ascending powers of t. For a monic polynomial of
+    # degree d we retain the first d translates and replace t^k by t^(k-d) f.
+    cartesian_planon = [1, -2, 1]
+    diagonal_planon = [1, 0, -2, 0, 1]
     columns = []
     for mu in range(3):
         for a in range(4):
-            verify_interpolation(lambda k: omega_q(mu, a, k))
-        columns.extend(omega_q(mu, a, k) for k in (0, 1) for a in range(4))
+            verify_planon_translates(lambda k: omega_q(mu, a, k), cartesian_planon, period=1)
+        columns.extend(omega_q(mu, a, k) for k in range(len(cartesian_planon)-1) for a in range(4))
     for a in range(4):
-        for parity in (0, 1):
-            verify_interpolation(lambda r: omega_s(a, 2*r + parity))
-        columns.extend(omega_s(a, k) for k in range(4))
+        verify_planon_translates(lambda k: omega_s(a, k), diagonal_planon, period=2)
+        columns.extend(omega_s(a, k) for k in range(len(diagonal_planon)-1))
     retained = transpose(columns)
 
     # Each {100} block retains q and epsilon*(1-t)q with the partner index.
@@ -157,6 +160,7 @@ def compute():
         "constraint_basis": "q_x[0:4],q_y[0:4],q_z[0:4],d[0:4],s[0:4]",
         "source_alpha": "(z+,x+,y+,3)",
         "diagonal_plane_signs": diagonal_signs,
+        "planon_polynomials": {"{100}": cartesian_planon, "{111}": diagonal_planon},
         "translation_matrices": translations,
         "retained_monomial_matrix": retained,
         "retained_basis_change": change,
@@ -170,7 +174,7 @@ def main():
     parser.add_argument("--json", type=Path, metavar="PATH", help="write the integral reduction certificate")
     args = parser.parse_args()
     certificate = compute()
-    print("PASS: commuting translations, (U^2-I)^2=0, equivariance and interpolation over the integers.")
+    print("PASS: commuting translations, (U^2-I)^2=0, equivariance and planon finite differences over the integers.")
     print("PASS: the diagonal plane signs and reduced matrix agree with the source labels in order.")
     if args.json:
         args.json.write_text(json.dumps(certificate, indent=2) + "\n", encoding="utf-8")
