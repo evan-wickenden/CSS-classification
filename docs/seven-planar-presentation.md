@@ -1,10 +1,14 @@
 # A 17-qubit presentation of the seven-planar code
 
-The certificate gives a CSS presentation with 17 qubits per unit cell, eight X
-stabilizer generators, and nine Z stabilizer generators. For the fusion modules
-`S5 = ker C5` and `S8 = ker C8` of the binary FCC model, this presentation has
-X sector `S8` and Z sector `S5`. An on-site Hadamard exchanges them. The counts
-refer to this choice of presentation.
+Let `F5` be the resolution of `S5 = ker C5` constructed below and put
+`S8 = ker C8`. The manuscript uses the CSS realization `C(F5)`. The exported
+certificate uses its dual presentation, related by a Hadamard on every qubit.
+Both have 17 qubits per unit cell.
+
+| Presentation | X sector | Z sector | X stabilizer matrix | Z stabilizer matrix |
+| --- | --- | --- | --- | --- |
+| Manuscript, `C(F5)` | `S5` | `S8` | `a†` (9 generators) | `b` (8 generators) |
+| Export, `C(D(F5))` | `S8` | `S5` | `b` (8 generators) | `a†` (9 generators) |
 
 ## Replay or regenerate
 
@@ -30,8 +34,10 @@ degrees −1, 0, 1 are 9, 17, 8. After inverting the three translations, write
 its differentials as `a` (9 × 17) and `b` (17 × 8). The dual complex
 `G = D(F5)` has differentials `b†` and `a†`, where the dagger transposes and
 inverts translations. Its homology is `S8` in degree −1 and zero elsewhere.
-Thus `G` is a choice of `F8`. The separate [C8 duality check](../scripts/fcc_duality.m2)
-uses the raw polynomial resolution of `S8`, with ranks 8, 18, 10.
+Thus `G` is a choice of `F8`. The [duality script](../scripts/fcc_duality.m2)
+also resolves `S8` independently over the polynomial ring. That resolution
+has ranks 8, 18, 10 in fusion degrees −1, 0, 1, while `G` has ranks
+8, 17, 9. Both resolve `S8` over the Laurent ring.
 
 The [replay](../scripts/replay_certificate.m2) verifies the stabilizer
 matrices `sigmaX = b` and `sigmaZ = a†`, their commutation and injectivity,

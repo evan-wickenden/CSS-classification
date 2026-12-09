@@ -55,17 +55,14 @@ the scripts.
 | FCC plane charges | The FCC model with simple-cubic translations | [Wickenden et al., Sec. V.F](https://arxiv.org/html/2412.14320v2#S5.SS6) | The plane-charge sequence and translation action used as input below. |
 | Coarse FCC reduction | The published charge formulas, blocked by 2n | [Derivation](docs/fcc-reduction.md) and [integral check](scripts/verify_fcc_reduction.py) | Extracts 8n−8 layers per {100} orientation and 2n−4 per {111} orientation. The retained matrix agrees entrywise with the decomposition input. [Certificate](certificates/fcc-reduction.json) |
 | Residual FCC decomposition | The reduced 20 × 40 integral matrix in one CSS sector | [Orientation-preserving basis changes](scripts/fcc_decompositions.py) | Five A and five B blocks over ℤ[1/2], or A₇, B₇, C₅ and C₈ over F₂, with explicit inverses. [Certificate](certificates/fcc-decompositions.json) |
-| Binary dualities | The four plane-charge constraint maps | [Dual homology](scripts/fcc_duality.m2) | The duals of the resolutions for B₇ and C₈ have homology only in degree −1, identified by mutually inverse Laurent-module maps with the kernels of A₇ and C₅, respectively. |
-| Chosen 17-qubit presentation | The short resolution of the C₅ kernel and its dual | [Construction](scripts/certify_presentation.m2) and [independent replay](scripts/replay_certificate.m2) | 8 X and 9 Z generators per cell. Replay checks commutation, both Lagrangian equalities, and inverse maps to the C₈ fusion kernel. [Matrices and maps](certificates/presentation-data.m2) |
+| Binary dualities | The four plane-charge constraint maps | [Dual homology](scripts/fcc_duality.m2) | The duals of the resolutions of ker A₇ and ker C₅ have homology only in degree −1, isomorphic to ker B₇ and ker C₈, respectively. Explicit Laurent-module maps and their inverses certify both comparisons. The reverse dualities are checked independently. |
+| 17-qubit presentation | The short resolution of ker C₅ and its dual | [Construction](scripts/certify_presentation.m2) and [independent replay](scripts/replay_certificate.m2) | The manuscript uses 9 X and 8 Z generators per cell. The [export](certificates/presentation-data.m2) uses the Hadamard-exchanged presentation. Replay checks commutation, both Lagrangian equalities, and inverse maps to ker C₈. |
 | Four-planar comparison | Both integral Laurent complexes and their charge maps in Appendix B | [Extended exact sequences](scripts/four_planar_resolutions.m2) | The two cokernels map isomorphically onto the same four-planar constraint kernel. The manuscript's universal coefficient argument gives the result for every n ≥ 2. |
 | Stable circuit equivalence | The decompositions and sector dualities above | Section 7 of the manuscript applies the sector-module circuit criterion | The ten odd-order blocks give ten four-planar X-cube codes. At order two, sector exchange gives two algebraic seven-planar X-cube codes and two copies of the new code, in addition to the extracted layers. |
 
 The decomposition uses blocking by 2n. The self-similar FCC renormalization step uses 2n+1.
-For the chosen 17-qubit presentation, the short dual complex represents the C₈ kernel.
-The raw polynomial resolution of that kernel used by the duality check has 18
-generators in physical degree zero. The [presentation notes](docs/seven-planar-presentation.md)
-explain this choice and how to replay the maps certifying duality.
-The exported matrices can be replayed directly.
+The [presentation notes](docs/seven-planar-presentation.md) identify the stabilizer
+matrices in both conventions and explain how to replay the exported certificate.
 
 ### Additional programs
 
