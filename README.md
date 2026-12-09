@@ -70,7 +70,8 @@ matrices in both conventions and explain how to replay the exported certificate.
 | --- | --- |
 | [`kernel_C5.m2`](scripts/kernel_C5.m2) | Computes S(5) = ker C₅ over **F₂[x,y,z]**. The pruned presentation has 9 generators and 17 relations. Checks the embedding into the 13 plane-charge coordinates and an independent generating set. |
 | [`fcc_C5_resolution.m2`](scripts/fcc_C5_resolution.m2) | Verifies a free resolution of S(5) with ranks (9,17,8), homology S(5) in degree zero and zero otherwise. |
-| [`weighted_qss_C5_C8.m2`](scripts/weighted_qss_C5_C8.m2) | Computes the two n = 2 weighted-QSS sequences below, independently as finite abelian groups and as polynomial modules, and checks agreement. |
+| [`weighted_qss_C5_C8.m2`](scripts/weighted_qss_C5_C8.m2) | Computes the order-two weighted QSS of ker C₅ and ker C₈, independently as finite abelian groups and as polynomial modules, and checks agreement. |
+| [`weighted_qss_A7_B7.m2`](scripts/weighted_qss_A7_B7.m2) | Computes the order-two weighted QSS of ker A₇ and ker B₇ by the same two methods and verifies the full seven-planar X-cube sequence and its intrinsic weights. |
 | [`weighted_qss_C5.m2`](scripts/weighted_qss_C5.m2) | Retains the original C₅ entry point using the shared implementation. |
 | [`weighted_qss_FCC_n4.m2`](scripts/weighted_qss_FCC_n4.m2) | Computes the reduced FCC sequence at n = 4, independently by the finite and polynomial methods. Checks the expected one-sector sequence below; the full FCC sequence is its termwise double by self-duality. |
 | [`characteristic_ideals.m2`](scripts/characteristic_ideals.m2) | Computes the characteristic ideals for the two four-planar presentations over the integral Laurent ring, using all minors at the largest nonzero minor size. See the exact outputs below. |
@@ -121,11 +122,13 @@ For the binary summands, the dimensions over F₂ are:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | S(5) = ker C₅ | 8 | 4 | 1 | 0 | 0 | 0 | 0 |
 | S(8) = ker C₈ | 5 | 3 | 3 | 3 | 0 | 0 | 0 |
-| Full seven-planar theory | 13 | 7 | 4 | 3 | 0 | 0 | 0 |
+| 7PT | 13 | 7 | 4 | 3 | 0 | 0 | 0 |
+| S_A = ker A₇ | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| S_B = ker B₇ | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| Seven-planar X-cube | 7 | 1 | 1 | 1 | 1 | 1 | 0 |
 
-The intrinsic weights above one are {2,3,4}, {2,5}, and {2,3,4,5},
-respectively. The full theory combines the two sectors using the duality
-verified by `fcc_duality.m2`.
+The intrinsic weights above one are {2,3,4} for S(5), {2,5} for S(8),
+{2,3,4,5} for 7PT, and {2,7} for the seven-planar X-cube.
 
 For the FCC model at fusion order four:
 

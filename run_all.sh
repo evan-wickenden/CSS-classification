@@ -67,6 +67,7 @@ run_check seven_planar_construct env FCC_PRESENTATION_OUTPUT="$output_dir/presen
 run_check seven_planar_regenerated env FCC_PRESENTATION_INPUT="$output_dir/presentation-data.m2" "$m2_bin" --script "$repo_dir/scripts/replay_certificate.m2"
 run_check weighted_qss_C5 "$m2_bin" --script "$repo_dir/scripts/weighted_qss_C5.m2"
 run_check weighted_qss_C5_C8 "$m2_bin" --script "$repo_dir/scripts/weighted_qss_C5_C8.m2"
+run_check weighted_qss_A7_B7 "$m2_bin" --script "$repo_dir/scripts/weighted_qss_A7_B7.m2"
 run_check weighted_qss_FCC_n4 "$m2_bin" --script "$repo_dir/scripts/weighted_qss_FCC_n4.m2"
 run_check four_planar_resolutions "$m2_bin" --script "$repo_dir/scripts/four_planar_resolutions.m2"
 run_check characteristic_ideals "$m2_bin" --script "$repo_dir/scripts/characteristic_ideals.m2"
