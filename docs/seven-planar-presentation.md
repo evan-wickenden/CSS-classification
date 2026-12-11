@@ -1,14 +1,13 @@
 # A 17-qubit presentation of the seven-planar code
 
-Let `F5` be the resolution of `S5 = ker C5` constructed below and put
-`S8 = ker C8`. The manuscript uses the CSS realization `C(F5)`. The exported
-certificate uses its dual presentation, related by a Hadamard on every qubit.
-Both have 17 qubits per unit cell.
+The exported matrices give the manuscript's CSS realization `C(F5)`, with 17
+qubits per unit cell. Here `F5` resolves $Q_0(5)=\ker C_5$, called `S5`
+in the code. The dual resolves $Q_0(8)=\ker C_8$, called `S8`.
 
-| Presentation | X sector | Z sector | X stabilizer matrix | Z stabilizer matrix |
-| --- | --- | --- | --- | --- |
-| Manuscript, `C(F5)` | `S5` | `S8` | `a†` (9 generators) | `b` (8 generators) |
-| Export, `C(D(F5))` | `S8` | `S5` | `b` (8 generators) | `a†` (9 generators) |
+| Sector | Stabilizer matrix | Generators per cell | Sector module |
+| --- | --- | ---: | --- |
+| X | `sigmaX = a†` | 9 | `coker(a) ≅ S5` |
+| Z | `sigmaZ = b` | 8 | `coker(b†) ≅ S8` |
 
 ## Replay or regenerate
 
@@ -40,10 +39,11 @@ has ranks 8, 18, 10 in fusion degrees −1, 0, 1, while `G` has ranks
 8, 17, 9. Both resolve `S8` over the Laurent ring.
 
 The [replay](../scripts/replay_certificate.m2) verifies the stabilizer
-matrices `sigmaX = b` and `sigmaZ = a†`, their commutation and injectivity,
-and both Lagrangian kernel/image equalities. It reconstructs the target
-`S8` from its defining constraints and verifies the two inverse identities
-for the exported maps between `coker(b†)` and `S8`.
+matrices, their commutation and injectivity, and both Lagrangian kernel/image
+equalities. It reconstructs `S5` and `S8` from their defining constraints.
+For the X-sector it checks that the columns of `a` generate the relations
+of `S5`. For the Z-sector it checks both compositions of the exported
+inverse maps between `coker(b†)` and `S8`.
 
 The construction searches the generators of the Laurent-module Hom from the
 dual homology to `S8` and finds one that is an isomorphism. It computes an

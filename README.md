@@ -56,13 +56,13 @@ the scripts.
 | Coarse FCC reduction | The published charge formulas, blocked by 2n | [Derivation](docs/fcc-reduction.md) and [integral check](scripts/verify_fcc_reduction.py) | Extracts 8n−8 layers per {100} orientation and 2n−4 per {111} orientation. The retained matrix agrees entrywise with the decomposition input. [Certificate](certificates/fcc-reduction.json) |
 | Residual FCC decomposition | The reduced 20 × 40 integral matrix in one CSS sector | [Orientation-preserving basis changes](scripts/fcc_decompositions.py) | Five A and five B blocks over ℤ[1/2], or A₇, B₇, C₅ and C₈ over F₂, with explicit inverses. [Certificate](certificates/fcc-decompositions.json) |
 | Binary dualities | The four plane-charge constraint maps | [Dual homology](scripts/fcc_duality.m2) | The duals of the resolutions of ker A₇ and ker C₅ have homology only in degree −1, isomorphic to ker B₇ and ker C₈, respectively. Explicit Laurent-module maps and their inverses certify both comparisons. The reverse dualities are checked independently. |
-| 17-qubit presentation | The short resolution of ker C₅ and its dual | [Construction](scripts/certify_presentation.m2) and [independent replay](scripts/replay_certificate.m2) | The manuscript uses 9 X and 8 Z generators per cell. The [export](certificates/presentation-data.m2) uses the Hadamard-exchanged presentation. Replay checks commutation, both Lagrangian equalities, and inverse maps to ker C₈. |
+| 17-qubit presentation | The short resolution of ker C₅ and its dual | [Construction](scripts/certify_presentation.m2) and [independent replay](scripts/replay_certificate.m2) | The [export](certificates/presentation-data.m2) has 9 X and 8 Z generators per cell. Replay checks commutation, both Lagrangian equalities, and the X- and Z-sector identifications with ker C₅ and ker C₈, respectively. |
 | Four-planar comparison | Both integral Laurent complexes and their charge maps in Appendix B | [Extended exact sequences](scripts/four_planar_resolutions.m2) | The two cokernels map isomorphically onto the same four-planar constraint kernel. The manuscript's universal coefficient argument gives the result for every n ≥ 2. |
 | Stable circuit equivalence | The decompositions and sector dualities above | Section 7 of the manuscript applies the sector-module circuit criterion | The ten odd-order blocks give ten four-planar X-cube codes. At order two, sector exchange gives two algebraic seven-planar X-cube codes and two copies of the new code, in addition to the extracted layers. |
 
 The decomposition uses blocking by 2n. The self-similar FCC renormalization step uses 2n+1.
 The [presentation notes](docs/seven-planar-presentation.md) identify the stabilizer
-matrices in both conventions and explain how to replay the exported certificate.
+matrices and explain how to replay the exported certificate.
 
 ### Additional programs
 
@@ -120,14 +120,14 @@ For the binary summands, the dimensions over F₂ are:
 
 | Fusion module / theory | W₁ | W₂ | W₃ | W₄ | W₅ | W₆ | W₇ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| S(5) = ker C₅ | 8 | 4 | 1 | 0 | 0 | 0 | 0 |
-| S(8) = ker C₈ | 5 | 3 | 3 | 3 | 0 | 0 | 0 |
+| 7PT X sector, $Q_0(5)$ = ker C₅ | 8 | 4 | 1 | 0 | 0 | 0 | 0 |
+| 7PT Z sector, $Q_0(8)$ = ker C₈ | 5 | 3 | 3 | 3 | 0 | 0 | 0 |
 | 7PT | 13 | 7 | 4 | 3 | 0 | 0 | 0 |
 | S_A = ker A₇ | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | S_B = ker B₇ | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
 | Seven-planar X-cube | 7 | 1 | 1 | 1 | 1 | 1 | 0 |
 
-The intrinsic weights above one are {2,3,4} for S(5), {2,5} for S(8),
+The intrinsic weights above one are {2,3,4} for $Q_0(5)$, {2,5} for $Q_0(8)$,
 {2,3,4,5} for 7PT, and {2,7} for the seven-planar X-cube.
 
 For the FCC model at fusion order four:

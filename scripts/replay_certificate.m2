@@ -16,23 +16,29 @@ assert(numrows b == 17 and numcols b == 8);
 assert(a*b == 0);
 assert(d0G == dagger b and d1G == dagger a);
 assert(d0G*d1G == 0);
-assert(sigmaX == dagger d0G and sigmaZ == d1G);
-assert(numrows sigmaX == 17 and numcols sigmaX == 8);
-assert(numrows sigmaZ == 17 and numcols sigmaZ == 9);
+assert(sigmaX == dagger a and sigmaZ == b);
+assert(numrows sigmaX == 17 and numcols sigmaX == 9);
+assert(numrows sigmaZ == 17 and numcols sigmaZ == 8);
 assert(dagger(sigmaX)*sigmaZ == 0);
-assert(kernel a == image b);
-assert(kernel d0G == image d1G);
-assert(kernel b == 0 and kernel d1G == 0);
--- Rebuild the named target from its 8-by-13 constraint presentation.
+assert(kernel dagger(sigmaX) == image sigmaZ);
+assert(kernel dagger(sigmaZ) == image sigmaX);
+assert(kernel sigmaX == 0 and kernel sigmaZ == 0);
+-- The X checks label the generators of S5. Compare relations in that basis.
+c5Data = augmentationConstraintData(fccC5Integer,fccPlaneIdeals R,
+    fccSmallSectorColumns,fccAugmentationIdeal R);
+s5Relations = plain sub(presentation(c5Data#"fusionModule"),L);
+assert(numrows s5Relations == numcols sigmaX);
+assert(image dagger(sigmaX) == image s5Relations);
+-- The Z-sector certificate identifies coker(b-dagger) with S8.
 c8Data = augmentationConstraintData(fccC8Integer,fccPlaneIdeals R,
     fccSmallSectorColumns,fccAugmentationIdeal R);
 S8 = coker sub(presentation(c8Data#"fusionModule"),L);
 assert(entries matrix presentation S8 == entries targetRelations);
-H = coker d0G;
+H = coker dagger(sigmaZ);
 phi = map(S8,H,phiMatrix);
 psi = map(H,S8,inverseMatrix);
 assert(isWellDefined phi and isWellDefined psi);
 assert(phi*psi == id_S8 and psi*phi == id_H);
 assert(kernel phi == 0 and coker phi == 0);
-print "PASS: exported complex has only H_-1 = S8; explicit mutually inverse maps verified.";
-print "PASS: 17 qubits, 8 X + 9 Z stabilizers, commutation and Lagrangian equality verified.";
+print "PASS: X-sector coker(a) = S5; Z-sector coker(b-dagger) is isomorphic to S8 by the exported inverse maps.";
+print "PASS: 17 qubits, 9 X + 8 Z stabilizers, commutation and both Lagrangian equalities verified.";

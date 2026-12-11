@@ -18,6 +18,6 @@ if fusionOrder == 2 then (
     assert(apply(qssC5#"factors",length) == {8,4,1,0,0,0,0});
     assert(apply(qssC8#"factors",length) == {5,3,3,3,0,0,0});
     );
-printWeightedQSS("C5 direct sector",qssC5);
-printWeightedQSS("C8 direct sector",qssC8);
+printWeightedQSS("7PT X sector (S5)",qssC5);
+printWeightedQSS("7PT Z sector (S8)",qssC8);
 print "PASS: both polynomial-module calculations agree with finite abelian calculations.";
